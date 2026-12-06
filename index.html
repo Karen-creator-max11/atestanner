@@ -5,93 +5,317 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Կրթական Հարթակ - Մուտք</title>
     <style>
-        body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #667eea, #764ba2); height: 100vh; display: flex; justify-content: center; align-items: center; margin: 0; }
-        .login-container { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); width: 350px; text-align: center; }
-        h2 { color: #333; margin-bottom: 20px; }
-        input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
-        button { width: 100%; padding: 12px; background: #667eea; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; transition: 0.3s; }
-        button:hover { background: #5a6fd6; }
-        .error { color: #e74c3c; font-size: 14px; display: none; margin-top: 10px; }
+        :root {
+            --primary: #3b82f6;
+            --primary-gradient: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            --btn-hover-gradient: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+            --bg-gradient: radial-gradient(circle at 10% 10%, #1e1b4b 0%, #0f172a 50%, #020617 100%);
+            --glass-bg: rgba(255, 255, 255, 0.94);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --danger: #ef4444;
+            --danger-bg: #fef2f2;
+            --radius-xl: 24px;
+            --radius-md: 12px;
+            --shadow-lux: 0 25px 50px -12px rgba(0, 0, 0, 0.45), 0 0 40px rgba(37, 99, 235, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sylfaen', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px 16px;
+            color: var(--text-main);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body::before {
+            background: rgba(37, 99, 235, 0.35);
+            top: 15%;
+            left: 20%;
+        }
+
+        body::after {
+            background: rgba(139, 92, 246, 0.25);
+            bottom: 15%;
+            right: 20%;
+        }
+
+        .login-card {
+            position: relative;
+            z-index: 1;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 44px 36px;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lux);
+            border: 1px solid var(--glass-border);
+            width: 100%;
+            max-width: 410px;
+            text-align: center;
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(18px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            font-size: 11.5px;
+            font-weight: bold;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            color: var(--text-main);
+            margin: 0 0 6px 0;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin: 0 0 28px 0;
+            line-height: 1.4;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 7px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        input {
+            font-family: 'Sylfaen', Tahoma, Geneva, Verdana, sans-serif;
+            width: 100%;
+            padding: 13px 16px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: var(--radius-md);
+            font-size: 15px;
+            color: var(--text-main);
+            background: #ffffff;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18);
+            background: #ffffff;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            cursor: pointer;
+            font-size: 16px;
+            color: #94a3b8;
+            user-select: none;
+            transition: color 0.2s;
+        }
+
+        .toggle-password:hover {
+            color: var(--primary);
+        }
+
+        .login-btn {
+            font-family: 'Sylfaen', Tahoma, Geneva, Verdana, sans-serif;
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 16.5px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+        }
+
+        .login-btn:hover {
+            background: var(--btn-hover-gradient);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(37, 99, 235, 0.45);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .error {
+            color: var(--danger);
+            background: var(--danger-bg);
+            border: 1.5px solid #fecaca;
+            border-radius: var(--radius-md);
+            font-size: 13.5px;
+            font-weight: bold;
+            display: none;
+            margin-top: 18px;
+            padding: 12px 14px;
+            animation: shake 0.3s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 34px 22px;
+                border-radius: 20px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+        }
     </style>
 </head>
 <body>
 
-<div class="login-container">
+<div class="login-card">
+    <div class="brand-badge">✨ ԷԼԵԿՏՐՈՆԱՅԻՆ ՄԱՏՅԱՆ</div>
     <h2>Մուտք Համակարգ</h2>
-    <input type="text" id="username" placeholder="Օգտանուն">
-    <input type="password" id="password" placeholder="Գաղտնաբառ">
-    <button onclick="handleLogin()">Մուտք գործել</button>
-    <div id="error-msg" class="error">Սխալ օգտանուն կամ գաղտնաբառ</div>
+    <p class="subtitle">Մուտքագրեք ձեր օգտանունն ու գաղտնաբառը</p>
+
+    <div class="input-group">
+        <label for="username">Օգտանուն</label>
+        <div class="input-wrapper">
+            <input type="text" id="username" placeholder="Օրինակ՝ anun_azganun_11a" autocomplete="username">
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label for="password">Գաղտնաբառ</label>
+        <div class="input-wrapper">
+            <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+            <span class="toggle-password" onclick="togglePass()">👁️</span>
+        </div>
+    </div>
+
+    <button class="login-btn" onclick="handleLogin()">Մուտք գործել</button>
+    <div id="error-msg" class="error">⚠️ Սխալ օգտանուն կամ գաղտնաբառ</div>
 </div>
 
 <script>
     const TEACHER_USER = "teacher2024";
-    const TEACHER_PASS_ENCODED = "ZHByb2MxMjM="; 
-    const STUDENT_PASS_ENCODED = "MTIzNDU=";    
+    const TEACHER_PASS_ENCODED = "ZHByb2MxMjM=";
+    const STUDENT_PASS_ENCODED = "MTIzNDU=";
 
-    // Աշակերտների տվյալները խմբավորված ըստ դասարանների
     const studentsData = {
-        '10ա':['Ադամյան Ադրիանա', 'Աղաբաբյան Մարիամ', 'Ալոյան Արուսյակ', 'Ալոյան Աստղիկ', 
-                'Անդրեասյան Անդրանիկ', 'Անդրեասյան Հովիկ', 'Արամյան Ռաֆայել', 'Արզումանյան Գայանե', 
-                'Ավագյան Վլադիմիր', 'Ավետիսյան Նարինե', 'Հակոբջանյան Եվա', 'Հակոբյան Անուշ', 
-                'Կիրակոսյան Լիլիա', 'Խաչատրյան Տաթեւիկ', 'Ղազարյան Դավիթ', 'Ղուկասյան Հովհաննես', 
-                 'Մարտունյան Ավետ', 'Մնացականյան Էլինա', 'Պետրոսյան Արամ', 'Պետրոսյան Արփինե', 
-                 'Պետրոսյան Վահե', 'Սարգսյան Վահե', 'Սեդրակյան Գրիգոր', 'Սիմոնյան Վարդան', 'Վարդանյան Գնել'],
-        '10բ':['Աբգարյան Հակոբ', 'Աթաբեկյան Սոնա', 'Ալեքսանյան Անուշիկ', 'Ալոյան Աստղիկ', 
-                'Անտոնյան Աննա', 'Անտոնյան Դավիթ', 'Արզումանյան Էմմա', 'Արզումանյան Գարեգին', 
-                'Բաղումյան Մեսրոպ', 'Դանիելյան Շողիկ', 'Հակոբջանյան Հասմիկ', 'Հակոբյան Աստղիկ', 
-                'Հակոբյան Կարեն', 'Կարապետյան Լաուրա', 'Կարապետյան Վլադիմիր', 'Կիրակոսյան Միքայել', 
-                'Խաչատրյան Սիլվա', 'Ղազարյան Արթուր', 'Մկրտչյան Ադրիանա', 'Մնացականյան Սիլվա', 
-                'Սարգսյան Սյուզան', 'Սարգսյան Վահրամ', 'Սիմոնյան Արսեն', 'Թադեւոսյան Գոռ', 'Թովմասյան Արտակ'],
-        '10գ':['Աբգարյան Արթուր', 'Ազարյան Արմեն', 'Ազարյան Գնել', 'Անտոնյան Ավետ', 
-                'Արամյան Սամվել', 'Բաղդասարյան Անի', 'Բաղումյան Սիլվա', 'Բաղումյան Վլադիմիր', 
-                'Գեւորգյան Ռուբեն', 'Գրիգորյանց Արփին', 'Գրիգորյանց Արփինե', 'Գրիգորյանց Նոնա', 
-                'Հակոբջանյան Վլադիմիր', 'Հակոբյան Զարուհի', 'Խաչատուրյան Արսեն', 'Ղազարյան Աշոտ', 
-                'Ղազարյան Նարինե', 'Նահապետյան Անահիտ', 'Ներսիսյան Լիլիթ', 'Նիկողոսյան Անի', 
-                'Պողոսյան Նարեկ', 'Թադեւոսյան Աստղիկ', 'Թադեւոսյան Լիլիթ', 'Թովմասյան Ավետ', 'Ավագյան Տիգրան'],
-        '11ա': ['Աբգարյան Տաթևիկ', 'Աղեկյան Մանվել', 'Արամյան Արսեն', 'Արզումանյան Անժելա', 'Բաբայան Արյուսակ', 'Բաղդասարյան Արյուսակ', 'Բունիաթյան Գոհար', 'Գասպարյան Արսեն', 'Գյուլումյան Հասմիկ', 'Գրիգորյան Աննա', 'Զաքարյան Աշխեն', 'Խալաթյան Աշխեն', 'Կարապետյան Ալիսա', 'Հովհաննիսյան Մելինե', 'Մեսրոպյան Սոնա', 'Մուրադյան Արսեն', 'Ներսիսյան Մարինա', 'Նիկողոսյան Մարգարիտ', 'Շահբազյան Լիլիա', 'Սուքիսյան Նարինե'],
-        '12ա': ['Աբելյան Զարուհի', 'Աբրահամյան Լիլիա', 'Գյուլումյան Վահե', 'Դավթյան Կարեն', 'Դիլանյան Աննա', 'Զալյան Արման', 'Թադևոսյան Սյուզան', 'Իգիթյան Սոնա', 'Լևոնյան Արթեմ', 'Կարապետյան Լիլիթ', 'Կիրակոսյան Ռոզա', 'Կիրակոսյան Ալիսա', 'Հակոբջանյան Անի', 'Մամիկոնյան Ռուբեն', 'Նահապետյան Գայանե', 'Սահակյան Կարեն', 'Վանյան Արյուսակ', 'Փայտյան Հրայր', 'Քյարունյան Կարեն', 'Օհաննիսյան Հակոբ'],
-        '10դ': ['Ասատրյան Հակոբ', 'Բաբաջանյան Դավիթ', 'Բարսեղյան Անահիտ', 'Գարսոյան Լիլիթ', 'Գոգյան Գարիկ', 'Մարաբյան Արսեն', 'Մինասյան Ալլա', 'Մինասյան Մինաս', 'Պետրոսյան Գաբրիել', 'Քեշիշյան Մարի']
+        '10ա': ['Ալեքսանյան Ալեն', 'Բաբայան Արմեն', 'Բաբայան Մարիամ', 'Գալստյան Վահան', 'Գևորգյան Միհեր', 'Դանիելյան Գոռ', 'Թադևոսյան Ռոբերտ', 'Թովմասյան Էդուարդ', 'Խաչատրյան Մանե', 'Խաչատրյան Տիգրան', 'Կիրակոսյան Վլադիմիր', 'Կիրակոսյան Ռոբերտ', 'Հակոբյան Նարե', 'Հարությունյան Աշոտ', 'Ղազարյան Կարինե', 'Ղազարյան Կարինե', 'Ղազարյան Տաթևիկ', 'Մարտիրոսյան Էդուարդ', 'Մինասյան Ռուզաննա', 'Նալբանդյան Արթուր', 'Պետրոսյան Արամ', 'Սահակյան Սարգիս', 'Սերոբյան Անահիտ', 'Սերոբյան Արաքսյա', 'Օհանյան Լիլիթ'],
+        '10բ': ['Ալեքսանյան Նարե', 'Ավետիսյան Արսեն', 'Բաբայան Մարիամ', 'Բաղդասարյան Աշոտ', 'Գալստյան Գագիկ', 'Գալստյան Սյուզաննա', 'Գալստյան Շուշանիկ', 'Գասպարյան Էլեն', 'Գևորգյան Անդրանիկ', 'Գևորգյան Գևորգ', 'Գևորգյան Հերմինե', 'Գևորգյան Մարիամ', 'Գևորգյան Միհեր', 'Գևորգյան Սարգիս', 'Գևորգյան Սուրեն', 'Գրիգորյան Արփինե', 'Գրիգորյան Տաթևիկ', 'Մարգարյան Անի', 'Մարտիրոսյան Սյուզաննա', 'Միրզոյան Արթուր', 'Միրզոյան Գայանե', 'Շահնազարյան Լուսինե', 'Շահնազարյան Մանուշակ', 'Վարդանյան Էդուարդ', 'Վարդանյան Մարիամ'],
+        '10գ': ['Ալեքսանյան Ալեն', 'Արշակյան Լիլիթ', 'Ասատրյան Աստղիկ', 'Բաբայան Լուսինե', 'Բաղդասարյան Տաթևիկ', 'Գևորգյան Անդրանիկ', 'Հակոբյան Աշոտ', 'Հարությունյան Լիլիթ', 'Հովհաննիսյան Արաքսյա', 'Հովհաննիսյան Հերմինե', 'Ղազարյան Մարի', 'Ղուկասյան Արմեն', 'Մանուկյան Բագրատ', 'Մարգարյան Վահան', 'Մարտիրոսյան Հարություն', 'Մկրտչյան Ալեն', 'Մկրտչյան Արմեն', 'Մինասյան Ռուզաննա', 'Կարապետյան Էլեն', 'Սարգսյան Ռուզաննա', 'Սերոբյան Արթուր', 'Ստեփանյան Մանե', 'Վարդանյան Կարեն', 'Օհանյան Դավիթ', 'Օհանյան Լիլիթ'],
+        '10դ': ['Ավետիսյան Սյուզաննա', 'Բաբայան Նարե', 'Բաբայան Սամվել', 'Բաբայան Վարդան', 'Գևորգյան Անդրանիկ', 'Գրիգորյան Տաթևիկ', 'Հակոբյան Նարե', 'Հակոբյան Սաթենիկ', 'Ղազարյան Արամ', 'Ղազարյան Կարինե', 'Ղազարյան Մանուշակ', 'Ղուկասյան Կարինե', 'Ղուկասյան Տաթևիկ', 'Մարգարյան Ռուզաննա', 'Մարտիրոսյան Էդուարդ', 'Մարտիրոսյան Կարինե', 'Մարտիրոսյան Մարիամ', 'Մարտիրոսյան Սյուզաննա', 'Մինասյան Տաթևիկ', 'Պետրոսյան Լիանա', 'Պողոսյան Անահիտ', 'Սերոբյան Նարեկ', 'Շահնազարյան Արամ', 'Շահնազարյան Արսեն', 'Շահնազարյան Աստղիկ'],
+        '10ե': ['Ալեքսանյան Նարե', 'Ավետիսյան Ելենա', 'Բաղդասարյան Աշոտ', 'Գալստյան Սյուզաննա', 'Գևորգյան Մարիամ', 'Գևորգյան Սուրեն', 'Դանիելյան Անի', 'Եղիազարյան Լիանա', 'Կարապետյան Արաքսյա', 'Կիրակոսյան Գագիկ', 'Կիրակոսյան Ելենա', 'Կիրակոսյան Ռուզաննա', 'Մանուկյան Աշոտ', 'Մանուկյան Ռոբերտ', 'Մարտիրոսյան Էդուարդ', 'Մարտիրոսյան Հարություն', 'Միրզոյան Սաթենիկ', 'Մկրտչյան Ալեն', 'Մկրտչյան Սոնա', 'Մնացականյան Էդուարդ', 'Նալբանդյան Բագրատ', 'Պետրոսյան Արփինե', 'Պողոսյան Աննա', 'Պողոսյան Վահան', 'Սարգսյան Արմեն', 'Սերոբյան Դավիթ', 'Օհանյան Հերմինե'],
+        '11ա': ['Աբգարյան Հակոբ', 'Աթաբեկյան Սոնա', 'Ալեքսանյան Անուշիկ', 'Ալոյան Աստղիկ', 'Անտոնյան Աննա', 'Անտոնյան Դավիթ', 'Արզումանյան Էմմա', 'Արզումանյան Գարեգին', 'Բաղումյան Մեսրոպ', 'Դանիելյան Շողիկ', 'Հակոբջանյան Հասմիկ', 'Հակոբյան Աստղիկ', 'Հակոբյան Կարեն', 'Կարապետյան Լաուրա', 'Կարապետյան Վլադիմիր', 'Կիրակոսյան Միքայել', 'Խաչատրյան Սիլվա', 'Ղազարյան Արթուր', 'Մկրտչյան Ադրիանա', 'Մնացականյան Սիլվա', 'Սարգսյան Սյուզան', 'Սարգսյան Վահրամ', 'Սիմոնյան Արսեն', 'Թադեւոսյան Գոռ', 'Թովմասյան Արտակ'],
+        '11բ': ['Աբգարյան Արթուր', 'Ազարյան Արմեն', 'Ազարյան Գնել', 'Անտոնյան Ավետ', 'Արամյան Սամվել', 'Բաղդասարյան Անի', 'Բաղումյան Սիլվա', 'Բաղումյան Վլադիմիր', 'Գեւորգյան Ռուբեն', 'Գրիգորյանց Արփին', 'Գրիգորյանց Արփինե', 'Գրիգորյանց Նոնա', 'Հակոբջանյան Վլադիմիր', 'Հակոբյան Զարուհի', 'Խաչատուրյան Արսեն', 'Ղազարյան Աշոտ', 'Ղազարյան Նարինե', 'Նահապետյան Անահիտ', 'Ներսիսյան Լիլիթ', 'Նիկողոսյան Անի', 'Պողոսյան Նարեկ', 'Թադեւոսյան Աստղիկ', 'Թադեւոսյան Լիլիթ', 'Թովմասյան Ավետ', 'Ավագյան Տիգրան'],
+        '11գ': ['Ադամյան Ադրիանա', 'Աղաբաբյան Մարիամ', 'Ալոյան Արուսյակ', 'Ալոյան Աստղիկ', 'Անդրեասյան Անդրանիկ', 'Անդրեասյան Հովիկ', 'Արամյան Ռաֆայել', 'Արզումանյան Գայանե', 'Ավագյան Վլադիմիր', 'Ավետիսյան Նարինե', 'Հակոբջանյան Եվա', 'Հակոբյան Անուշ', 'Կիրակոսյան Լիլիա', 'Խաչատրյան Տաթեւիկ', 'Ղազարյան Դավիթ', 'Ղուկասյան Հովհաննես', 'Մարտունյան Ավետ', 'Մնացականյան Էլինա', 'Պետրոսյան Արամ', 'Պետրոսյան Արփինե', 'Պետրոսյան Վահե', 'Սարգսյան Վահե', 'Սեդրակյան Գրիգոր', 'Սիմոնյան Վարդան', 'Վարդանյան Գնել'],
+        '11դ': ['Ասատրյան Հակոբ', 'Բաբաջանյան Դավիթ', 'Բարսեղյան Անահիտ', 'Գարսոյան Լիլիթ', 'Գոգյան Գարիկ', 'Մարաբյան Արսեն', 'Մինասյան Ալլա', 'Մինասյան Մինաս', 'Պետրոսյան Գաբրիել', 'Քեշիշյան Մարի'],
+        '11ե': ['Անտոնյան Մարի', 'Անտոնյան Մարի', 'Այվազյան Եվա', 'Բաբայան Բագրատ', 'Գրիգորյան Մանե', 'Հակոբյան Արմեն', 'Հայրապետյան Էմիլի', 'Հովհաննիսյան Լուիզա', 'Խաչատրյան Լիլիթ', 'Կարապետյան Հասմիկ', 'Կարախանյան Դավիթ', 'Մանուկյան Գոռ', 'Մանուկյան Հասմիկ', 'Մանուկյան Քրիստինե', 'Մարտիրոսյան Գոհար', 'Մարտիրոսյան Հայկ', 'Մելքոնյան Էրիկ', 'Միքայելյան Նարեկ', 'Ղազարյան Գոռ', 'Ղուկասյան Լուիզա', 'Սահակյան Գրիգոր', 'Սահակյան Էմիլի', 'Սարգսյան Արթուր', 'Սիմոնյան Անժելա', 'Սողոմոնյան Սոֆի', 'Չիլինգարյան Անժելա', 'Չիլինգարյան Էմիլի', 'Քոչարյան Գոռ'],
+        '11զ': ['Ազատյան Մարի', 'Ալեքսանյան Տիգրան', 'Անտոնյան Արտակ', 'Անտոնյան Աշոտ', 'Ասատրյան Լիլիթ', 'Գալստյան Սարգիս', 'Գասպարյան Անի', 'Գասպարյան Արմեն', 'Գասպարյան Շուշան', 'Գրիգորյան Լիլիթ', 'Թադևոսյան Վահան', 'Կարապետյան Անժելա', 'Կարախանյան Սուրեն', 'Հարությունյան Աննա', 'Հարությունյան Մարի', 'Մաթևոսյան Աշոտ', 'Մանուկյան Սյուզաննա', 'Շահնազարյան Դավիթ', 'Շահնազարյան Սարգիս', 'Պետրոսյան Դիանա', 'Պետրոսյան Վարդան', 'Պողոսյան Սոֆի', 'Սողոմոնյան Ռուբեն', 'Ստեփանյան Սարգիս', 'Ստեփանյան Տիգրան', 'Վարդանյան Միլենա', 'Չիլինգարյան Բագրատ', 'Չիլինգարյան Նարե'],
+        '11է': ['Աբրահամյան Կարինե', 'Ազատյան Գոռ', 'Ավետիսյան Էմիլի', 'Բաբայան Ալեն', 'Բաբայան Արփինե', 'Բաբայան Միլենա', 'Գասպարյան Սամվել', 'Գրիգորյան Նարե', 'Դավթյան Լևոն', 'Թովմասյան Ռուզաննա', 'Հակոբյան Կարինե', 'Հարությունյան Լևոն', 'Մանուկյան Արա', 'Միքայելյան Շուշան', 'Մկրտչյան Հասմիկ', 'Մկրտչյան Վահան', 'Ղազարյան Լևոն', 'Ղազարյան Հասմիկ', 'Ղուկասյան Սյուզաննա', 'Սիմոնյան Մարինե', 'Ստեփանյան Արտակ', 'Ստեփանյան Լիլիթ', 'Ստեփանյան Մարի', 'Վարդանյան Տաթևիկ', 'Ջաքարյան Արգիշտի', 'Ջաքարյան Բագրատ', 'Ջաքարյան Սուրեն'],
+        '12ա': ['Աբգարյան Տաթևիկ', 'Աղեկյան Մանվել', 'Արամյան Արսեն', 'Արզումանյան Անժելա', 'Բաբայան Արյուսակ', 'Բաղդասարյան Արյուսակ', 'Բունիաթյան Գոհար', 'Գասպարյան Արսեն', 'Գյուլումյան Հասմիկ', 'Գրիգորյան Աննա', 'Զաքարյան Աշխեն', 'Խալաթյան Աշխեն', 'Կարապետյան Ալիսա', 'Հովհաննիսյան Մելինե', 'Մեսրոպյան Սոնա', 'Մուրադյան Արսեն', 'Ներսիսյան Մարինա', 'Նիկողոսյան Մարգարիտ', 'Շահբազյան Լիլիա', 'Սուքիսյան Նարինե']
     };
 
-    // Ճշգրիտ Տառադարձման ֆունկցիա (Translit)
     function transliterate(text) {
         if (!text) return "";
-        
         let processed = text.toLowerCase().trim();
-        
-        // Նախ փոխարինում ենք բարդ հնչյուններն ու երկհնչյունները
-        processed = processed.replace(/ու/g, 'u');
-        processed = processed.replace(/եվ/g, 'ev');
-        processed = processed.replace(/և/g, 'ev');
-        processed = processed.replace(/չ/g, 'ch');
-        processed = processed.replace(/ճ/g, 'ch');
-        processed = processed.replace(/ջ/g, 'j');
-        processed = processed.replace(/ժ/g, 'zh');
-        processed = processed.replace(/խ/g, 'kh');
-        processed = processed.replace(/ծ/g, 'ts');
-        processed = processed.replace(/ձ/g, 'dz');
-        processed = processed.replace(/ղ/g, 'gh');
-        processed = processed.replace(/ց/g, 'ts');
-        processed = processed.replace(/շ/g, 'sh');
+
+        // Նախ փոխարինում ենք «և»-ն ու բարդ հնչյունները՝ մինչև մեկնատառ տառադարձումը
+        processed = processed
+            .replace(/և/g, 'ev')
+            .replace(/եվ/g, 'ev')
+            .replace(/ու/g, 'u')
+            .replace(/չ/g, 'ch')
+            .replace(/ճ/g, 'ch')
+            .replace(/ջ/g, 'j')
+            .replace(/ժ/g, 'zh')
+            .replace(/խ/g, 'kh')
+            .replace(/ծ/g, 'ts')
+            .replace(/ձ/g, 'dz')
+            .replace(/ղ/g, 'gh')
+            .replace(/ց/g, 'ts')
+            .replace(/շ/g, 'sh');
 
         const armToLat = {
             'ա': 'a', 'բ': 'b', 'գ': 'g', 'դ': 'd', 'ե': 'e', 'զ': 'z', 'է': 'e', 'ը': 'e',
-            'թ': 't', 'ի': 'i', 'լ': 'l', 'կ': 'k', 'հ': 'h', 'մ': 'm', 'յ': 'y', 'ն': 'n', 
-            'ո': 'o', 'պ': 'p', 'ռ': 'r', 'ս': 's', 'վ': 'v', 'տ': 't', 'ր': 'r', 'փ': 'p', 
+            'թ': 't', 'ի': 'i', 'լ': 'l', 'կ': 'k', 'հ': 'h', 'մ': 'm', 'յ': 'y', 'ն': 'n',
+            'ո': 'o', 'պ': 'p', 'ռ': 'r', 'ս': 's', 'վ': 'v', 'տ': 't', 'ր': 'r', 'փ': 'p',
             'ք': 'q', 'օ': 'o', 'ֆ': 'f'
         };
-        
+
         return processed.split('').map(char => armToLat[char] || char).join('');
     }
 
-    // Դասարանի անունը մաքրող և լատինատառ դարձնող ֆունկցիա
     function cleanClassName(className) {
-        const classLetters = { 'ա': 'a', 'բ': 'b', 'գ': 'g', 'դ': 'd', 'ե': 'e' };
-        let num = className.match(/\d+/)[0]; 
-        let letPart = className.replace(num, '').trim().toLowerCase(); 
-        let safeLetter = classLetters[letPart] || letPart;
+        const classLetters = { 'ա': 'a', 'բ': 'b', 'գ': 'g', 'դ': 'd', 'ե': 'e', 'զ': 'z', 'է': 'eh' };
+        const numMatch = className.match(/\d+/);
+        if (!numMatch) return className.toLowerCase();
+        const num = numMatch[0];
+        const letPart = className.replace(num, '').trim().toLowerCase();
+        const safeLetter = classLetters[letPart] || letPart;
         return num + safeLetter;
+    }
+
+    function togglePass() {
+        const passInput = document.getElementById('password');
+        passInput.type = passInput.type === 'password' ? 'text' : 'password';
     }
 
     function handleLogin() {
@@ -104,9 +328,8 @@
         sessionStorage.removeItem('isLoggedIn');
         localStorage.removeItem('isLoggedIn');
 
-        const encodedPass = btoa(pass);
+        const encodedPass = btoa(unescape(encodeURIComponent(pass)));
 
-        // 1. Ուսուցչի մուտք
         if (user === TEACHER_USER.toLowerCase() && encodedPass === TEACHER_PASS_ENCODED) {
             sessionStorage.setItem('isLoggedIn', 'teacher');
             localStorage.setItem('isLoggedIn', 'true');
@@ -114,12 +337,11 @@
             return;
         }
 
-        // 2. Աշակերտների մուտքի ստուգում
         let studentFound = false;
 
         for (let className in studentsData) {
             const classStudents = studentsData[className];
-            const safeClassName = cleanClassName(className); 
+            const safeClassName = cleanClassName(className);
 
             for (let i = 0; i < classStudents.length; i++) {
                 const fullName = classStudents[i];
@@ -127,22 +349,19 @@
                 const lastName = parts[0];
                 const firstName = parts[1] || "";
 
-                // Լատինատառ դարձնել
                 const latLastName = transliterate(lastName);
                 const latFirstName = transliterate(firstName);
 
-                // Գեներացնում ենք օգտանունը՝ ազգանուն_անուն_դասարան ֆորմատով
                 const generatedUsername = `${latLastName}_${latFirstName}_${safeClassName}`;
 
                 if (user === generatedUsername && encodedPass === STUDENT_PASS_ENCODED) {
                     studentFound = true;
                     sessionStorage.setItem('isLoggedIn', 'student');
                     localStorage.setItem('isLoggedIn', 'true');
-                    
-                    // Տվյալների պահպանում աշակերտի էջի համար
-                    localStorage.setItem('studentName', fullName); 
-                    localStorage.setItem('studentClass', className); 
-                    
+
+                    localStorage.setItem('studentName', fullName);
+                    localStorage.setItem('studentClass', className);
+
                     window.location.href = "student_view.html";
                     break;
                 }
@@ -154,6 +373,10 @@
             error.style.display = 'block';
         }
     }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') handleLogin();
+    });
 </script>
 
 </body>
