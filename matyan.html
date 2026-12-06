@@ -132,12 +132,28 @@
             .btn-ui { padding: 11px 10px; font-size: 13px; min-height: 42px; display: flex; justify-content: center; align-items: center; }
             .btn-group { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
             .btn { padding: 11px 8px; font-size: 12px; min-height: 42px; display: flex; justify-content: center; align-items: center; }
-            table { min-width: 520px !important; }
-            th { padding: 10px 4px; font-size: 10px; }
-            .student-name { box-shadow: 2px 0 6px rgba(15,23,42,0.08); font-size: 12.5px; min-width: 122px !important; max-width: 122px !important; padding: 0 6px 0 8px; background: #fff !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            table { min-width: 680px !important; }
+            th { padding: 10px 6px; font-size: 10px; }
+            .student-name {
+                box-shadow: 2px 0 6px rgba(15,23,42,0.08);
+                font-size: 12.5px;
+                min-width: 165px !important;
+                max-width: none !important;
+                width: auto !important;
+                padding: 8px 12px 8px 10px;
+                background: #fff !important;
+                white-space: nowrap;
+                overflow: visible;
+                text-overflow: clip;
+            }
             th.student-name { background: #f1f5f9 !important; }
-            input[type="number"] { width: 40px; height: 34px; font-size: 15px; }
-            td { padding: 6px 3px; }
+            input[type="number"] {
+                width: 42px;
+                height: 34px;
+                font-size: 15px;
+                display: inline-block;
+            }
+            td { padding: 6px 4px; }
         }
 
         @media print {
